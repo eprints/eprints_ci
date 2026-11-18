@@ -39,7 +39,6 @@ cp templates/config/${ARCHIVE}/securevhost.conf $EPRINTS_PATH/archives/${ARCHIVE
 chmod 664 $EPRINTS_PATH/archives/${ARCHIVE}/ssl/securevhost.conf
 $EPRINTS_PATH/testdata/bin/import_test_data ${ARCHIVE}
 ln -s $EPRINTS_PATH/archives/${ARCHIVE}/var/ $EPRINTS_PATH/archives/${ARCHIVE}/html/en/
-sudo systemctl start httpd
-rm -f $EPRINTS_PATH/var/indexer.pid $EPRINTS_PATH/var/indexer.tick
-$EPRINTS_PATH/bin/indexer start --retry
+sudo ln -sf /opt/eprints3/systemd/epindexer.service /etc/systemd/system/epindexer.service
+sudo systemctl start epindexer
 bin/check_event_queue $URL 10 10 30

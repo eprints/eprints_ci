@@ -3,6 +3,7 @@ URL=$1
 MAXLEFT=$2
 SLEEP=$3
 LASTSLEEP=$4
+sleep $SLEEP
 tasks=`curl -s -k $URL/cgi/counter | grep "event_queue:" | grep -o "[0-9]\+"`
 while [ $tasks -gt $MAXLEFT ]; do
 	echo "$tasks tasks left in the event queue. Sleeping $SLEEP seconds."

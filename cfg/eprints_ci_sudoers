@@ -4,10 +4,13 @@
 Defaults:eprints !requiretty
 eprints ALL= NOPASSWD : /usr/bin/systemctl start httpd
 eprints ALL= NOPASSWD : /usr/bin/systemctl stop httpd
+eprints ALL= NOPASSWD : /usr/bin/systemctl start epindexer
+eprints ALL= NOPASSWD : /usr/bin/systemctl stop epindexer
 eprints ALL= NOPASSWD : /usr/bin/mysql
 eprints ALL= NOPASSWD : /usr/bin/rm -rf /var/www/html/screenshots
 eprints ALL= NOPASSWD : /usr/bin/mkdir -p /var/www/html/screenshots
 eprints ALL= NOPASSWD : /usr/bin/chown jenkins\:jenkins /var/www/html/screenshots
+eprints ALL= NOPASSWD : /usr/bin/ln -sf /opt/eprints3/systemd/epindexer.service /etc/systemd/system/epindexer.service
 
 # User:jenkins
 Defaults:jenkins !requiretty
